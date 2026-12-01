@@ -30,4 +30,13 @@ class PaynowCompatibilityHelper
 			return Tools::redirectLink($url);
 		}
 	}
+
+	public static function displayPrice($price, Currency $currency)
+	{
+		if (method_exists('Tools', 'displayPrice')) {
+			return Tools::displayPrice($price, $currency);
+		} else {
+			return Tools::getContextLocale(Context::getContext())->formatPrice($price, $currency->iso_code);
+		}
+	}
 }
