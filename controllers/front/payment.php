@@ -175,7 +175,7 @@ class PaynowPaymentModuleFrontController extends PaynowFrontController
     {
         $currency = new Currency($this->context->cart->id_currency);
         $this->context->smarty->assign([
-            'total_to_pay' => Tools::displayPrice($this->order->total_paid, $currency),
+            'total_to_pay' => PaynowCompatibilityHelper::displayPrice($this->order->total_paid, $currency),
             'button_action' => PaynowLinkHelper::getPaymentUrl(
                 !empty($this->order) ?
                 [
